@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#141E3C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Mây Lặng — Tựa game câu cá trên mây màn hình dọc, nhịp chậm và thư giãn."
+    />
+    <meta property="og:title" content="Mây Lặng — Câu Cá Trên Mây" />
+    <meta
+      property="og:description"
+      content="Thả đèn lồng qua 4 tầng trời, sưu tầm 32 sinh vật mây và thư giãn cùng âm thanh ngũ cung dịu êm."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Mây Lặng — Câu Cá Trên Mây</title>
+  </head>
+  <body>
+    <div id="app-shell">
+      <div id="game-frame">
+        <canvas id="game-canvas" aria-label="Mây Lặng — Câu Cá Trên Mây"></canvas>
+
+        <!-- Top HUD -->
+        <header id="hud-top">
+          <div class="pill stardust-pill" aria-label="Bụi sao">
+            <span class="star-icon" aria-hidden="true">★</span>
+            <span id="stardust-value">0</span>
+          </div>
+
+          <div id="depth-pill" class="pill depth-pill hidden">
+            <span id="depth-value">0m</span>
+            <span class="depth-sep">·</span>
+            <span id="depth-stratum">Hoàng Hôn</span>
+          </div>
+
+          <div class="hud-top-right">
+            <button
+              id="btn-weather"
+              class="icon-btn weather-btn"
+              type="button"
+              aria-label="Chuông Gió đổi thời tiết"
+              title="Đổi thời tiết"
+            >
+              <span id="weather-icon">☀</span>
+            </button>
+
+            <button
+              id="btn-sound"
+              class="icon-btn"
+              type="button"
+              aria-label="Bật/tắt âm thanh"
+              title="Âm thanh"
+            >
+              <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Stratum / Special Toast Banner -->
+        <div id="stratum-banner" class="stratum-banner hidden" aria-live="polite">
+          <div id="stratum-banner-title" class="banner-title">Tầng Chạng Vạng</div>
+          <div id="stratum-banner-sub" class="banner-sub">80m · Sương mù bắt đầu phát sáng</div>
+        </div>
+
+        <!-- Idle Title Watermark -->
+        <div id="idle-title" class="idle-title">
+          <h1>Mây Lặng</h1>
+          <p id="idle-subtitle">Vịnh Hoàng Hôn · Quang Đãng</p>
+        </div>
+
+        <!-- Idle Bottom Dock -->
+        <div id="idle-dock" class="idle-dock">
+          <button id="btn-map-pill" class="map-pill-btn" type="button">
+            <span class="map-pin" aria-hidden="true">◈</span>
+            <span id="map-pill-label">Vịnh Hoàng Hôn</span>
+            <span class="map-pill-sep">·</span>
+            <span id="map-pill-weather">Quang Đãng</span>
+            <span class="map-pill-caret" aria-hidden="true">▾</span>
+          </button>
+
+          <p id="first-hint" class="hint-text">Kéo ngón tay trái/phải để dẫn đèn lồng</p>
+
+          <div class="dock-row">
+            <button id="btn-workshop" class="dock-side-btn" type="button">
+              <span class="dock-icon" aria-hidden="true">✦</span>
+              <span>Xưởng</span>
+            </button>
+
+            <button id="btn-cast" class="cast-btn" type="button">
+              <span class="cast-glow" aria-hidden="true"></span>
+              <span class="cast-label">Thả Câu</span>
+            </button>
+
+            <button id="btn-journal" class="dock-side-btn" type="button">
+              <span class="dock-icon" aria-hidden="true">☾</span>
+              <span>Sưu Tập</span>
+              <span id="journal-badge" class="mini-badge">0/32</span>
+              <span id="journal-dot" class="alert-dot hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Fishing Bottom Pill -->
+        <div id="active-pill" class="active-pill hidden">
+          <div class="active-phase" id="active-phase-text">Đang thả xuống...</div>
+          <div class="active-stats">
+            <span class="catch-dot" aria-hidden="true"></span>
+            <span id="active-catch-count">0/5</span>
+          </div>
+        </div>
+
+        <!-- Backdrop for Bottom Sheets -->
+        <div id="sheet-backdrop" class="sheet-backdrop hidden"></div>
+
+        <!-- Catch Summary Sheet -->
+        <section id="summary-sheet" class="sheet hidden" aria-label="Tổng kết chuyến câu">
+          <div class="sheet-handle"></div>
+          <div class="summary-head">
+            <div>
+              <h2>Thu hoạch tầng mây</h2>
+              <p id="summary-depth" class="sheet-sub">Độ sâu tối đa: 0m</p>
+            </div>
+            <div class="summary-total">
+              <span class="star-icon">★</span>
+              <span id="summary-earned">+0</span>
+            </div>
+          </div>
+          <div id="summary-bonus-bar" class="cat-bonus hidden"></div>
+          <div id="summary-list" class="summary-list"></div>
+          <div class="summary-actions">
+            <button id="btn-summary-home" class="secondary-btn" type="button">Về Thuyền</button>
+            <button id="btn-summary-again" class="primary-btn" type="button">Thả Tiếp</button>
+          </div>
+        </section>
+
+        <!-- Workshop Sheet (Upgrades / Rods / Boats & Companions) -->
+        <section id="workshop-sheet" class="sheet tall-sheet hidden" aria-label="Xưởng trang bị">
+          <div class="sheet-handle"></div>
+          <div class="sheet-head">
+            <div>
+              <h2>Xưởng Trên Mây</h2>
+              <p class="sheet-sub">Rèn cần câu, nâng cấp thuyền và đón bạn đồng hành</p>
+            </div>
+            <button id="btn-close-workshop" class="close-btn" type="button" aria-label="Đóng">✕</button>
+          </div>
+
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" type="button" data-tab="upgrades">Nâng Cấp</button>
+            <button class="tab-btn" type="button" data-tab="rods">Cần Câu</button>
+            <button class="tab-btn" type="button" data-tab="boats">Thuyền &amp; Bạn</button>
+            <button class="tab-btn" type="button" data-tab="outfits">Ngoại Hình</button>
+          </div>
+
+          <div id="workshop-content" class="upgrade-list"></div>
+        </section>
+
+        <!-- Map Selection Sheet -->
+        <section id="map-sheet" class="sheet tall-sheet hidden" aria-label="Bản đồ bầu trời">
+          <div class="sheet-handle"></div>
+          <div class="sheet-head">
+            <div>
+              <h2>Bản Đồ Bầu Trời</h2>
+              <p class="sheet-sub">Nâng cấp thuyền để mở khóa các vùng trời mới</p>
+            </div>
+            <button id="btn-close-map" class="close-btn" type="button" aria-label="Đóng">✕</button>
+          </div>
+          <div id="map-list" class="map-list"></div>
+        </section>
+
+        <!-- Collection / Sky Journal Sheet -->
+        <section id="journal-sheet" class="sheet tall-sheet hidden" aria-label="Bộ sưu tập bầu trời">
+          <div class="sheet-handle"></div>
+          <div class="sheet-head">
+            <div>
+              <h2>Bộ Sưu Tập</h2>
+              <p id="journal-sub" class="sheet-sub">Đã gặp 0/32 sinh vật mây</p>
+            </div>
+            <button id="btn-close-journal" class="close-btn" type="button" aria-label="Đóng">✕</button>
+          </div>
+
+          <div id="milestone-bar" class="milestone-bar"></div>
+          <div id="journal-filters" class="filter-row"></div>
+          <div id="journal-grid" class="journal-grid"></div>
+          <div id="journal-detail" class="journal-detail hidden"></div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

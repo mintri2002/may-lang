@@ -1,0 +1,77 @@
+name: Build Android APK & itch.io ZIP
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web assets & pack itch.io zip
+        run: |
+          npm run build
+          mkdir -p release
+          (cd dist && zip -r ../release/may-lang-itch.zip . -x "_headers")
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Accept Android SDK licenses & install required platform if missing
+        run: |
+          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          fi
+
+      - name: Build Android Debug APK
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare release files
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/may-lang-android.apk
+          ls -lh release/
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: may-lang-builds
+          path: |
+            release/may-lang-android.apk
+            release/may-lang-itch.zip
+
+      - name: Publish rolling GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest release/may-lang-android.apk release/may-lang-itch.zip --clobber
+          else
+            gh release create latest release/may-lang-android.apk release/may-lang-itch.zip \
+              --title "Mây Lặng — Bản chơi thử mới nhất" \
+              --notes "File cài đặt offline cho Android (\`may-lang-android.apk\`) và gói HTML5 cho itch.io (\`may-lang-itch.zip\`). Tự động build từ nhánh \`main\`."
+          fi

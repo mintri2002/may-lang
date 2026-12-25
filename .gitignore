@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build & release artifacts
+dist/
+release/
+
+# Android generated / local files
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.jks
+*.keystore
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

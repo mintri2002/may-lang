@@ -1,0 +1,23 @@
+{
+  "name": "may-lang-cloud-fishing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "pack:itch": "npm run build && node scripts/pack-itch.mjs",
+    "deploy:cf": "npm run build && npx wrangler pages deploy dist --project-name may-lang"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  }
+}

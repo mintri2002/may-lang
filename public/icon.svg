@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19244A" />
+      <stop offset="38%" stop-color="#534982" />
+      <stop offset="72%" stop-color="#C87E99" />
+      <stop offset="100%" stop-color="#F4BA98" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="56%" r="36%">
+      <stop offset="0%" stop-color="#FFE9C2" stop-opacity="0.92" />
+      <stop offset="45%" stop-color="#FFC799" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFC799" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFCE3" stop-opacity="1" />
+      <stop offset="42%" stop-color="#FFD075" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#FFD075" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#sky)" />
+  <circle cx="256" cy="278" r="185" fill="url(#sunGlow)" />
+  <circle cx="256" cy="270" r="68" fill="#FFF0D2" opacity="0.92" />
+
+  <!-- Crescent moon -->
+  <path
+    d="M396 92a34 34 0 1 0 38 49 27 27 0 1 1-38-49z"
+    fill="#FFF6DC"
+    opacity="0.9"
+  />
+
+  <!-- Twinkling stars -->
+  <g fill="#FFF7E2">
+    <circle cx="96" cy="108" r="4" opacity="0.85" />
+    <circle cx="152" cy="76" r="3" opacity="0.7" />
+    <circle cx="290" cy="84" r="3.5" opacity="0.75" />
+    <circle cx="122" cy="176" r="2.8" opacity="0.65" />
+    <circle cx="348" cy="166" r="3.2" opacity="0.8" />
+    <circle cx="436" cy="204" r="2.6" opacity="0.65" />
+    <path d="M196 122l4-12 4 12 12 4-12 4-4 12-4-12-12-4z" opacity="0.9" />
+  </g>
+
+  <!-- Soft back cloud sea -->
+  <g fill="#FFEAE1" opacity="0.58">
+    <circle cx="72" cy="364" r="72" />
+    <circle cx="182" cy="348" r="82" />
+    <circle cx="322" cy="356" r="86" />
+    <circle cx="446" cy="368" r="78" />
+    <rect x="0" y="368" width="512" height="144" />
+  </g>
+
+  <!-- Lantern glow -->
+  <circle cx="174" cy="264" r="56" fill="url(#lanternGlow)" />
+
+  <!-- Rear lantern pole & lantern -->
+  <path
+    d="M164 328 Q144 268 174 246"
+    fill="none"
+    stroke="#35253F"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+  <ellipse cx="174" cy="265" rx="14" ry="18" fill="#FFE6A8" />
+  <ellipse cx="174" cy="267" rx="8.5" ry="11" fill="#FFB964" />
+
+  <!-- Crescent wooden sky-skiff -->
+  <path
+    d="M118 320 Q198 386 306 376 Q368 370 392 324 Q308 346 196 342 Q150 338 118 320 Z"
+    fill="#281F36"
+  />
+  <path
+    d="M126 324 Q248 352 382 327"
+    fill="none"
+    stroke="#FFD89E"
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.78"
+  />
+
+  <!-- Angler with conical straw hat (nón lá) -->
+  <path d="M236 334 Q240 282 266 278 Q292 282 296 334 Z" fill="#3B4B72" />
+  <rect x="247" y="274" width="38" height="12" rx="6" fill="#F5A578" />
+  <circle cx="266" cy="256" r="19" fill="#FFE5CF" />
+  <path d="M226 249 Q266 210 306 249 Q266 258 226 249 Z" fill="#E8C98A" />
+
+  <!-- Fishing rod & glowing silk line -->
+  <path
+    d="M284 298 Q338 242 382 208"
+    fill="none"
+    stroke="#4C3845"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M382 208 Q396 290 364 402"
+    fill="none"
+    stroke="#FFF3DC"
+    stroke-width="3"
+    opacity="0.82"
+  />
+  <circle cx="364" cy="402" r="22" fill="url(#lanternGlow)" />
+  <circle cx="364" cy="402" r="8" fill="#FFE08E" />
+
+  <!-- Soft front cloud sea -->
+  <g fill="#FFF5EE" opacity="0.86">
+    <circle cx="48" cy="436" r="76" />
+    <circle cx="176" cy="422" r="84" />
+    <circle cx="308" cy="442" r="72" />
+    <circle cx="452" cy="432" r="88" />
+    <rect x="0" y="446" width="512" height="66" />
+  </g>
+</svg>
